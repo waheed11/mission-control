@@ -1,0 +1,83 @@
+/* ═══════════════════════════════════════════════════════════
+   Mission Control — Funny Theme Overrides
+   ═══════════════════════════════════════════════════════════ */
+
+/* Base Colors - Brighter, more playful */
+body.theme-funny {
+    --bg-primary: #1e1e2d;
+    --bg-secondary: #2a2a3c;
+    --bg-card: #32324a;
+    --bg-card-hover: #3d3d5a;
+    --bg-input: #252536;
+    --border: #454566;
+    --font-main: 'Comic Sans MS', 'Nunito', sans-serif;
+}
+
+/* Hide Professional Avatars, Show Emojis */
+body.theme-funny .theme-pro-avatar {
+    display: none !important;
+}
+
+body.theme-funny .theme-funny-avatar {
+    display: flex !important;
+    font-size: 28px !important;
+    background: var(--bg-card) !important;
+    border: 3px solid var(--border) !important;
+}
+
+/* Make chat avatars bigger emojis */
+body.theme-funny .message .theme-funny-avatar {
+    font-size: 20px !important;
+    border-width: 2px !important;
+}
+
+/* ─── Animated Faces (SadTalker CSS Alternative) ─── */
+/* When an agent is speaking, make their emoji bounce and scale slightly to simulate talking */
+body.theme-funny .agent-card.speaking .theme-funny-avatar {
+    animation: funny-talk 0.3s alternate infinite ease-in-out;
+    border-color: var(--accent-green) !important;
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.4);
+}
+
+body.theme-funny .agent-card.thinking .theme-funny-avatar {
+    animation: funny-think 1s infinite ease-in-out;
+    border-color: var(--accent-orange) !important;
+    filter: sepia(0.5);
+}
+
+@keyframes funny-talk {
+    0% {
+        transform: scale(1) translateY(0);
+    }
+
+    100% {
+        transform: scale(1.15) translateY(-5px);
+    }
+}
+
+@keyframes funny-think {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(10deg);
+    }
+
+    75% {
+        transform: rotate(-10deg);
+    }
+}
+
+/* Chat bubble overrides for funny theme */
+body.theme-funny .message-content {
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body.theme-funny .message.user .message-content {
+    background: linear-gradient(135deg, #4caf50, #2e7d32);
+    color: white;
+}

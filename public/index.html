@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Control — OpenClaw AI Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="funny-theme.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="header-left">
+            <div class="logo">🦞</div>
+            <div>
+                <h1>Mission Control</h1>
+                <span class="subtitle">OpenClaw AI Command Center</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="meeting-toggle" id="themeToggleBtn" onclick="toggleTheme()"
+                style="border-color:#9c27b0;cursor:pointer;">
+                <span class="meeting-dot theme-dot" style="background:#9c27b0;"></span>
+                <span class="meeting-label" style="color:#9c27b0;" id="themeLabel">👔 PRO</span>
+            </div>
+            <div class="meeting-toggle" id="recordToggle" onclick="toggleScreenRecording()"
+                style="border-color:#f44336;cursor:pointer;">
+                <span class="meeting-dot record-dot" style="background:#f44336;"></span>
+                <span class="meeting-label" style="color:#f44336;" id="recordLabel">RECORD ⏺</span>
+            </div>
+            <div class="meeting-toggle" id="ttsToggle" onclick="toggleTTS()" style="border-color:#4caf50;">
+                <span class="meeting-dot" style="background:#4caf50;box-shadow:0 0 8px #4caf50;"></span>
+                <span class="meeting-label" style="color:#4caf50;">🔊 VOICE</span>
+            </div>
+            <div class="meeting-toggle" id="meetingToggle" onclick="toggleMeeting()">
+                <span class="meeting-dot"></span>
+                <span class="meeting-label">MEETING MODE</span>
+            </div>
+            <div class="status-badge" id="connectionStatus">
+                <span class="status-dot connected"></span>
+                CONNECTED
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main id="main">
+        <!-- Agents Panel -->
+        <section class="agents-panel" id="agentsPanel">
+            <h2 class="panel-title">Agents</h2>
+            <div class="agents-grid" id="agentsGrid">
+                <!-- Agents will be populated by JS -->
+            </div>
+        </section>
+
+        <!-- Chat Panel -->
+        <section class="chat-panel" id="chatPanel">
+            <div class="chat-header">
+                <div class="chat-target" id="chatTarget">
+                    <img src="avatars/operationer.png" alt="Memo" class="chat-target-avatar" id="chatTargetAvatar">
+                    <div>
+                        <span class="chat-target-name" id="chatTargetName">Memo</span>
+                        <span class="chat-target-role" id="chatTargetRole">Operations Manager</span>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="btn-icon" onclick="scriptLoad()" title="Load script">📂</button>
+                    <button class="btn-icon" onclick="scriptNext()" title="Play next turn"
+                        style="font-size:16px">▶</button>
+                    <button class="btn-icon" onclick="scriptSave()" title="Save conversation">💾</button>
+                    <button class="btn-icon" onclick="clearChat()" title="Clear chat">🗑️</button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="system-message">
+                    <span>👋 Welcome to Mission Control. Select an agent and start talking.</span>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-area">
+                <button class="mic-btn" id="micBtn" onclick="toggleMic()">
+                    <svg class="mic-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+                        <path
+                            d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+                    </svg>
+                    <div class="mic-pulse"></div>
+                </button>
+                <div class="text-input-wrap">
+                    <input type="text" id="textInput" placeholder="Type a message or press the mic button to speak..."
+                        onkeydown="if(event.key==='Enter')sendTextMessage()">
+                    <button class="send-btn" onclick="sendTextMessage()">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Audio player (hidden) -->
+    <audio id="audioPlayer" style="display:none"></audio>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

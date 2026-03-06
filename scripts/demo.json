@@ -1,0 +1,22 @@
+[
+    {
+        "agentId": "operationer",
+        "userMessage": "Hello Memo, good morning! How's our store doing today?",
+        "agentResponse": "Good morning! Everything is running smoothly. We have 3 new orders totaling 349 SAR, and all agents are online and operational. The marketing team launched a new spring campaign yesterday."
+    },
+    {
+        "agentId": "accountant",
+        "userMessage": "Can you give me a quick financial summary for this week?",
+        "agentResponse": "Of course! This week we've processed 12 orders totaling 1,247 SAR in revenue. Our best-selling product is the AI Learning Kit at 149 SAR. We have 2 pending payments and 1 refund request under review."
+    },
+    {
+        "agentId": "marketer",
+        "userMessage": "Aria, what's the status of our social media engagement?",
+        "agentResponse": "Great news! Our latest campaign post reached 2,500 impressions with a 4.2% engagement rate. I've prepared a new promotional coupon SPRING25 for 25% off. Should I schedule the next post for this evening?"
+    },
+    {
+        "agentId": "designer",
+        "userMessage": "We need new product images for the spring collection. Can you handle that?",
+        "agentResponse": "Absolutely! I'll create fresh product visuals with our spring color palette — warm gradients and floral themes. I'll have the first batch ready within the hour and upload them directly to the store via the Salla API."
+    }
+]
