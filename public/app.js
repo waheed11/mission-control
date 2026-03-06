@@ -52,14 +52,14 @@ function playNextAudio() {
 
 // ─── Agent display config ───
 const agentMeta = {
-    operationer: { emoji: '⚙️', displayName: 'Memo', avatarFile: 'operationer.png' },
-    accountant: { emoji: '💰', displayName: 'Accountant', avatarFile: 'accountant.png' },
-    designer: { emoji: '🎨', displayName: 'Designer', avatarFile: 'designer.png' },
-    marketer: { emoji: '📢', displayName: 'Aria', avatarFile: 'marketer.png' },
-    coder: { emoji: '💻', displayName: 'Coder', avatarFile: null },
-    researcher: { emoji: '🔬', displayName: 'Researcher', avatarFile: null },
-    writer: { emoji: '✍️', displayName: 'Writer', avatarFile: null },
-    planner: { emoji: '📋', displayName: 'Planner', avatarFile: null }
+    operationer: { emoji: '🤖', displayName: 'Memo', avatarFile: 'operationer.png' },
+    accountant: { emoji: '👾', displayName: 'Accountant', avatarFile: 'accountant.png' },
+    designer: { emoji: '👽', displayName: 'Designer', avatarFile: 'designer.png' },
+    marketer: { emoji: '👻', displayName: 'Marketer', avatarFile: 'marketer.png' }, // Renamed from Aria to Marketer
+    coder: { emoji: '🦾', displayName: 'Coder', avatarFile: 'coder.png' },
+    researcher: { emoji: '👁️', displayName: 'Researcher', avatarFile: 'researcher.png' },
+    writer: { emoji: '🎭', displayName: 'Writer', avatarFile: 'writer.png' },
+    planner: { emoji: '🧠', displayName: 'Planner', avatarFile: 'planner.png' }
 };
 
 // ─── WebSocket Connection ───
@@ -193,7 +193,7 @@ function renderAgents() {
                 ? `<img src="avatars/${meta.avatarFile}" alt="${meta.displayName}" class="agent-avatar theme-pro-avatar">`
                 : `<div class="agent-avatar theme-pro-avatar" style="background:${agent.color};display:flex;align-items:center;justify-content:center;font-size:20px;border-color:${agent.color}">${meta.emoji}</div>`
             }
-          <div class="agent-avatar theme-funny-avatar" style="display:none;align-items:center;justify-content:center;border-color:${agent.color}">${meta.emoji}</div>
+          <img src="avatars/${id}_funny.png" class="agent-avatar theme-funny-avatar" style="display:none;border-color:${agent.color}" alt="${meta.displayName}">
           <div class="agent-status-indicator"></div>
         </div>
         <div class="agent-info">
@@ -215,16 +215,44 @@ function selectAgent(agentId) {
 
     const meta = agentMeta[agentId] || {};
     const agent = agents[agentId] || {};
-    const avatarEl = document.getElementById('chatTargetAvatar');
     const nameEl = document.getElementById('chatTargetName');
     const roleEl = document.getElementById('chatTargetRole');
 
+    // Remove existing avatars in header
+    const oldPro = document.getElementById('chatTargetAvatarPro');
+    const oldFunny = document.getElementById('chatTargetAvatarFunny');
+    if (oldPro) oldPro.remove();
+    if (oldFunny) oldFunny.remove();
+
+    // Create dual avatars for header
+    const headerTarget = document.querySelector('.chat-target');
+
+    // Pro Avatar (Image or fallback letter/emoji)
+    const proAvatar = document.createElement('div');
+    proAvatar.id = 'chatTargetAvatarPro';
+    proAvatar.className = 'theme-pro-avatar';
     if (meta.avatarFile) {
-        avatarEl.src = `avatars/${meta.avatarFile}`;
-        avatarEl.style.display = 'block';
+        proAvatar.innerHTML = `<img src="avatars/${meta.avatarFile}" alt="${meta.displayName}" class="chat-target-avatar">`;
     } else {
-        avatarEl.style.display = 'none';
+        proAvatar.innerHTML = `<div class="chat-target-avatar" style="background:${agent.color || '#555'};display:flex;align-items:center;justify-content:center;font-size:20px;">${meta.emoji || '🤖'}</div>`;
     }
+
+    // Funny Avatar (Custom PNG)
+    const funnyAvatar = document.createElement('img');
+    funnyAvatar.id = 'chatTargetAvatarFunny';
+    funnyAvatar.src = `avatars/${agentId}_funny.png`;
+    funnyAvatar.className = 'theme-funny-avatar chat-target-avatar';
+    funnyAvatar.style.display = 'none'; // Controlled by CSS
+    funnyAvatar.style.width = '36px';
+    funnyAvatar.style.height = '36px';
+    funnyAvatar.style.borderRadius = '50%';
+    funnyAvatar.style.border = '2px solid var(--accent-cyan)';
+    funnyAvatar.alt = meta.displayName || agentId;
+
+    // Insert before name
+    headerTarget.insertBefore(funnyAvatar, headerTarget.firstChild);
+    headerTarget.insertBefore(proAvatar, headerTarget.firstChild);
+
     nameEl.textContent = meta.displayName || agent.name || agentId;
     roleEl.textContent = agent.role || '';
 }
@@ -235,15 +263,26 @@ function updateAgentStatus(agentId, status) {
     if (!card) return;
     card.classList.remove('thinking', 'speaking');
     const statusText = card.querySelector('.agent-status-text');
+
+    // Also update header animation if this is the selected agent
+    const headerFunnyAvatar = document.getElementById('chatTargetAvatarFunny');
+    const isSelected = (agentId === selectedAgent);
+
+    if (isSelected && headerFunnyAvatar) {
+        headerFunnyAvatar.classList.remove('header-speaking', 'header-thinking');
+    }
+
     switch (status) {
         case 'thinking':
             card.classList.add('thinking');
             if (statusText) statusText.textContent = 'Thinking...';
             addThinkingIndicator(agentId);
+            if (isSelected && headerFunnyAvatar) headerFunnyAvatar.classList.add('header-thinking');
             break;
         case 'speaking':
             card.classList.add('speaking');
             if (statusText) statusText.textContent = 'Speaking...';
+            if (isSelected && headerFunnyAvatar) headerFunnyAvatar.classList.add('header-speaking');
             break;
         case 'idle':
         default:
@@ -279,7 +318,7 @@ function addAgentMessage(agentId, text) {
             ? `<img src="avatars/${meta.avatarFile}" alt="${meta.displayName}" class="message-avatar theme-pro-avatar">`
             : `<div class="message-avatar theme-pro-avatar" style="background:${agent.color || '#555'};display:flex;align-items:center;justify-content:center;font-size:14px;width:32px;height:32px;border-radius:50%">${meta.emoji || '🤖'}</div>`
         }
-      <div class="message-avatar theme-funny-avatar" style="display:none;align-items:center;justify-content:center;font-size:14px;width:32px;height:32px;border-radius:50%;background:${agent.color || '#555'};border:2px solid var(--border)">${meta.emoji || '🤖'}</div>
+      <img src="avatars/${agentId}_funny.png" class="message-avatar theme-funny-avatar" style="display:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--border)" alt="${meta.displayName}">
     `;
 
     div.innerHTML = `
@@ -309,7 +348,7 @@ function addThinkingIndicator(agentId) {
             ? `<img src="avatars/${meta.avatarFile}" alt="${meta.displayName}" class="message-avatar theme-pro-avatar">`
             : `<div class="message-avatar theme-pro-avatar" style="background:${agent.color || '#555'};display:flex;align-items:center;justify-content:center;font-size:14px;width:32px;height:32px;border-radius:50%">${meta.emoji || '🤖'}</div>`
         }
-      <div class="message-avatar theme-funny-avatar" style="display:none;align-items:center;justify-content:center;font-size:14px;width:32px;height:32px;border-radius:50%;background:${agent.color || '#555'};border:2px solid var(--border)">${meta.emoji || '🤖'}</div>
+      <img src="avatars/${agentId}_funny.png" class="message-avatar theme-funny-avatar" style="display:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--border)" alt="${meta.displayName}">
     `;
 
     div.innerHTML = `

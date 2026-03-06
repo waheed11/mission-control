@@ -168,12 +168,13 @@ body {
 
 /* ─── Agents Panel ─── */
 .agents-panel {
-    width: 260px;
+    width: 320px;
     background: var(--bg-secondary);
     border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .panel-title {

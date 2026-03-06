@@ -45,6 +45,34 @@ body.theme-funny .agent-card.thinking .theme-funny-avatar {
     filter: sepia(0.5);
 }
 
+/* Enlarge Selected Agent for better visibility */
+body.theme-funny .agent-card.selected {
+    transform: scale(1.1);
+    transform-origin: left center;
+    background: var(--bg-card) !important;
+    z-index: 10;
+    margin: 8px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+body.theme-funny .agent-card.selected .theme-funny-avatar {
+    width: 54px !important;
+    height: 54px !important;
+    font-size: 36px !important;
+}
+
+/* Header Avatar Animations */
+body.theme-funny #chatTargetAvatarFunny.header-speaking {
+    animation: funny-talk 0.3s alternate infinite ease-in-out;
+    border-color: var(--accent-green) !important;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.4);
+}
+
+body.theme-funny #chatTargetAvatarFunny.header-thinking {
+    animation: funny-think 1s infinite ease-in-out;
+    border-color: var(--accent-orange) !important;
+}
+
 @keyframes funny-talk {
     0% {
         transform: scale(1) translateY(0);

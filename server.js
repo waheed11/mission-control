@@ -207,10 +207,12 @@ wss.on('connection', (ws) => {
             broadcast({ type: 'meeting_mode', active: meetingMode });
             if (meetingMode) {
                 try { execSync('openclaw cron disable --all 2>/dev/null || true'); } catch (e) { }
-                console.log('🔴 Meeting Mode ON');
+                try { execSync('pkill -f workspace_watcher.sh 2>/dev/null || true'); } catch (e) { console.log('pkill failed/none running'); }
+                console.log('🔴 Meeting Mode ON (Watcher Stopped)');
             } else {
                 try { execSync('openclaw cron enable --all 2>/dev/null || true'); } catch (e) { }
-                console.log('🟢 Meeting Mode OFF');
+                try { exec('pgrep -f workspace_watcher.sh || (cd /home/waheed/.openclaw/workspace && nohup ./workspace_watcher.sh > watcher.log 2>&1 &)'); } catch (e) { console.error('Failed to restart watcher:', e); }
+                console.log('🟢 Meeting Mode OFF (Watcher Resumed)');
             }
         }
 
